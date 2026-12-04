@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA STUDIO — Plateforme de Réservation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <div class="brand-logo"><i class="bi bi-lightning-charge-fill"></i></div>
+            <span class="fw-800">AURA <span class="text-gradient">STUDIO</span></span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+            <div class="user-badge d-flex align-items-center gap-2 px-3 py-1 rounded-pill">
+                <i class="bi bi-person-circle text-primary"></i>
+                <span class="small fw-semibold">Membre :</span>
+                <select id="userSelect" class="form-select form-select-sm border-0 bg-white fw-bold text-primary" style="width: auto;">
+                    <option value="1">Membre #1</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-banner text-white">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-warning px-3 py-2 mb-3 fw-semibold">
+                        ✨ Planning & Réservation en temps réel
+                    </span>
+                <h1 class="display-5 fw-800 mb-3">Réservez vos séances <span class="hero-highlight">en un clic.</span></h1>
+                <p class="lead text-light opacity-75 mb-4">Consultez les cours disponibles, inscrivez des membres et gérez vos réservations instantanément.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="row g-3 align-items-stretch">
+                    <div class="col-4">
+                        <div class="stat-glass-card p-3 rounded-4 text-center h-100 d-flex flex-column justify-content-center">
+                            <h2 class="fw-800 mb-1 text-warning" id="statTotalCours">0</h2>
+                            <span class="small opacity-75">Cours</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-glass-card p-3 rounded-4 text-center h-100 d-flex flex-column justify-content-center">
+                            <h2 class="fw-800 mb-1 text-emerald" id="statTotalReservations">0</h2>
+                            <span class="small opacity-75">Réservations</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-glass-card p-3 rounded-4 text-center h-100 d-flex flex-column justify-content-center">
+                            <h2 class="fw-800 mb-1 text-coral" id="statTotalUsers">0</h2>
+                            <span class="small opacity-75">Membres</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container my-5">
+    <div id="alertBox" class="alert custom-alert d-none shadow-sm" role="alert"></div>
+
+    <!-- Onglets -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-4 bg-white p-2 rounded-4 shadow-sm border">
+        <ul class="nav nav-pills custom-pills" id="pills-tab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="pills-cours-tab" data-bs-toggle="pill" data-bs-target="#pills-cours" type="button">
+                    <i class="bi bi-grid-fill me-1"></i> Catalogue des Cours
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="pills-reservations-tab" data-bs-toggle="pill" data-bs-target="#pills-reservations" type="button" onclick="chargerReservations()">
+                    <i class="bi bi-bookmark-star-fill me-1"></i> Réservations
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="pills-users-tab" data-bs-toggle="pill" data-bs-target="#pills-users" type="button" onclick="chargerUsers()">
+                    <i class="bi bi-people-fill me-1"></i> Membres
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="pills-admin-tab" data-bs-toggle="pill" data-bs-target="#pills-admin" type="button">
+                    <i class="bi bi-plus-circle-fill me-1"></i> Ajouter un Cours
+                </button>
+            </li>
+        </ul>
+
+        <div class="input-group search-box">
+            <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="searchInput" class="form-control border-0 bg-transparent" placeholder="Rechercher un cours..." onkeyup="filtrerCours()">
+        </div>
+    </div>
+
+    <div class="tab-content">
+        <!-- ONGLET 1 : COURS -->
+        <div class="tab-pane fade show active" id="pills-cours">
+            <div class="row g-4" id="coursContainer"></div>
+        </div>
+
+        <!-- ONGLET 2 : RÉSERVATIONS -->
+        <div class="tab-pane fade" id="pills-reservations">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">🎟️ Liste des Réservations</h5>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="chargerReservations()">Actualiser</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 custom-table">
+                        <thead>
+                        <tr>
+                            <th class="ps-4">ID</th>
+                            <th>Membre</th>
+                            <th>Cours</th>
+                            <th>Horaire</th>
+                            <th>Statut</th>
+                            <th class="text-end pe-4">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="reservationsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONGLET 3 : MEMBRES -->
+        <div class="tab-pane fade" id="pills-users">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-header admin-card-header text-white fw-bold p-3">➕ Inscrire un nouveau membre</div>
+                        <div class="card-body p-4">
+                            <form id="addUserForm">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Nom complet</label>
+                                    <input type="text" class="form-control bg-light border-0" id="userNom" placeholder="Ex: Samar Ghlissi" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" class="form-control bg-light border-0" id="userEmail" placeholder="samar@email.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Mot de passe</label>
+                                    <input type="password" class="form-control bg-light border-0" id="userPassword" value="123456" required>
+                                </div>
+                                <button type="submit" class="btn btn-coral w-100 fw-bold">Créer le membre</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-header bg-white fw-bold p-3 border-bottom">👥 Membres inscrits</div>
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0 custom-table">
+                                <thead>
+                                <tr>
+                                    <th class="ps-3">ID</th>
+                                    <th>Nom</th>
+                                    <th>Email</th>
+                                </tr>
+                                </thead>
+                                <tbody id="usersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONGLET 4 : AJOUTER UN COURS -->
+        <div class="tab-pane fade" id="pills-admin">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                        <div class="admin-card-header p-4 text-white">
+                            <h4 class="fw-bold mb-0">Créer une nouvelle séance</h4>
+                        </div>
+                        <div class="card-body p-4 bg-white">
+                            <form id="addCoursForm">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Nom du cours</label>
+                                    <input type="text" class="form-control bg-light border-0" id="coursNom" placeholder="Ex: Yoga, CrossFit, Boxe..." required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Coach</label>
+                                    <input type="text" class="form-control bg-light border-0" id="coursCoach" placeholder="Ex: Sara" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Date et Heure</label>
+                                        <input type="datetime-local" class="form-control bg-light border-0" id="coursDate" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Capacité max</label>
+                                        <input type="number" class="form-control bg-light border-0" id="coursCapacite" value="10" min="1" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-coral btn-lg w-100 fw-bold">Publier la séance</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

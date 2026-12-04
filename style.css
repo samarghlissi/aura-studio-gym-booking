@@ -1,0 +1,190 @@
+:root {
+    --primary-indigo: #4f46e5;
+    --primary-purple: #7c3aed;
+    --accent-coral: #ff4d6d;
+    --accent-coral-hover: #e03555;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --dark-slate: #0f172a;
+    --bg-light: #f8fafc;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: #1e293b;
+}
+
+.fw-800 { font-weight: 800; }
+
+/* Navbar */
+.custom-navbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 0.85rem 0;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary-indigo), var(--accent-coral));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary-indigo), var(--accent-coral));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.user-badge {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+}
+
+.user-id-input {
+    width: 48px;
+    border: none;
+    background: white;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary-indigo);
+}
+
+/* Hero Section */
+.hero-banner {
+    background: radial-gradient(circle at top right, #312e81 0%, #0f172a 65%);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--accent-coral);
+}
+
+.hero-highlight {
+    background: linear-gradient(90deg, #ff4d6d, #ff9e00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.25s ease;
+}
+
+.stat-glass-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.bg-coral-soft { background: rgba(255, 77, 109, 0.2); }
+.text-coral { color: #ff6b86; }
+.bg-emerald-soft { background: rgba(16, 185, 129, 0.2); }
+.text-emerald { color: #34d399; }
+
+/* Boutons personnalisés */
+.btn-coral {
+    background: linear-gradient(135deg, var(--accent-coral), #ff758f);
+    border: none;
+    color: white;
+    transition: all 0.25s ease;
+}
+
+.btn-coral:hover {
+    background: linear-gradient(135deg, var(--accent-coral-hover), var(--accent-coral));
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Navigation Pills */
+.custom-pills .nav-link {
+    color: #475569;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 0.65rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.custom-pills .nav-link.active {
+    background: linear-gradient(135deg, var(--primary-indigo), var(--primary-purple));
+    color: white;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.search-box {
+    max-width: 300px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 0.2rem 0.6rem;
+}
+
+/* Cartes de Cours Colorées */
+.cours-card {
+    border: none;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+}
+
+.cours-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 32px rgba(79, 70, 229, 0.12);
+}
+
+.cours-card-banner {
+    height: 8px;
+    width: 100%;
+}
+
+.banner-gradient-0 { background: linear-gradient(90deg, #4f46e5, #06b6d4); }
+.banner-gradient-1 { background: linear-gradient(90deg, #ff4d6d, #f59e0b); }
+.banner-gradient-2 { background: linear-gradient(90deg, #10b981, #3b82f6); }
+.banner-gradient-3 { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+
+.discipline-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.35rem 0.8rem;
+    border-radius: 50px;
+}
+
+.admin-card-header {
+    background: linear-gradient(135deg, var(--primary-indigo), var(--primary-purple));
+}
+
+/* Tableau */
+.custom-table thead th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 1rem;
+}
+
+.custom-alert {
+    border-radius: 14px;
+    font-weight: 600;
+    border: none;
+}
